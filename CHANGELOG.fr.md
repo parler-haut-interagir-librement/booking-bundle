@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=a11105254a4077e2edb13ce1bc5f794707717dcc0b7ffa47786a3ad08b263906 -->
+<!-- phil-dev source-sha256=06e3bf600655e1e684cffbfbbbb8f729ccdad12fc7ffc14ed47cbdaf3f7b678a -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,32 @@
 Tous les changements notables de `phil/booking-bundle` seront consignés dans ce fichier.
 
 Les mises à jour devraient suivre les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.2.0-alpha - 2026-12-29
+
+**À la mise à niveau** : sur MySQL et MariaDB, exécutez la migration que le prochain `doctrine:migrations:diff` écrit,
+qui amène les clés à `utf8mb4_bin` et garde chaque ligne ; elle s'arrête si deux d'entre elles ne diffèrent que par des
+espaces finales. Voir [Mise à niveau depuis 0.1](doc/fr/installation.md#mise-à-niveau-depuis-01). Sur PostgreSQL, il n'y
+a rien à exécuter.
+
+### Modifié
+
+- Les dépendances de développement demandent `phil/commerce-bundle` 0.8, qui distingue sur MySQL et MariaDB deux commandes
+  dont les numéros diffèrent par la casse.
+
+### Sécurité
+
+- Sur MySQL et MariaDB, `ann` ne lit plus les forfaits d'`Ann`, exporter ou effacer l'une ne prend plus les rendez-vous
+  de l'autre, ni ceux de `josé@example.org` pour `jose@example.org`, et un forfait payé sous la référence `pi_A` se vend
+  même après `pi_a` : ces colonnes ne fixaient aucune collation, si bien qu'elles ignoraient la casse et les accents.
+  `BinaryKeysListener` leur donne `utf8mb4_bin`.
+- Ce qui est à un titulaire n'est jamais lu ni enlevé sous un identifiant qui ne diffère que par des espaces finales,
+  que `utf8mb4_bin` ignore ; vendre la seconde de deux références qui diffèrent ainsi lève la
+  `UniqueConstraintViolationException` de Doctrine.
+- Demande `phil/reservation-bundle` 0.2, et n'accepte plus les versions antérieures, où, sur MySQL et MariaDB, les
+  réservations d'`Ann` étaient trouvées pour le titulaire `ann`. Exécutez sa migration sur MySQL et MariaDB.
+- Refuse `phil/commerce-stored-value-bundle` avant la 0.4 : sur MySQL et MariaDB, `ann` dépensait le crédit en magasin
+  de `Ann`. Exécutez sa migration sur MySQL et MariaDB.
 
 ## 0.1.0-alpha - 2026-12-26
 

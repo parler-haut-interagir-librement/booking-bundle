@@ -6,6 +6,31 @@ All notable changes to `phil/booking-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.2.0-alpha - 2026-12-29
+
+**When upgrading**: on MySQL and MariaDB, run the migration that the next `doctrine:migrations:diff` writes, which
+brings the keys to `utf8mb4_bin` and keeps every row; it stops if two of them differ by final spaces only. See
+[Upgrading from 0.1](doc/installation.md#upgrading-from-01). On PostgreSQL, there is nothing to run.
+
+### Changed
+
+- The development requirements ask for `phil/commerce-bundle` 0.8, which tells apart, on MySQL and MariaDB, two orders
+  whose numbers differ by case.
+
+### Security
+
+- On MySQL and MariaDB, `ann` no longer reads the packages of `Ann`, exporting or erasing one no longer takes the
+  appointments of the other, nor those of `josé@example.org` for `jose@example.org`, and a package paid under the
+  reference `pi_A` is sold even after `pi_a`: these columns set no collation, so that they folded case and accents.
+  `BinaryKeysListener` gives them `utf8mb4_bin`.
+- What is of a holder is never read nor removed under an identifier that differs by final spaces only, which
+  `utf8mb4_bin` ignores; selling the second of two references that differ so throws the
+  `UniqueConstraintViolationException` of Doctrine.
+- Requires `phil/reservation-bundle` 0.2, and no longer accepts the versions before it, where, on MySQL and MariaDB, the
+  reservations of `Ann` were found for the holder `ann`. Run its migration on MySQL and MariaDB.
+- Refuses `phil/commerce-stored-value-bundle` before 0.4: on MySQL and MariaDB, the store credit of `Ann` was spent by
+  `ann`. Run its migration on MySQL and MariaDB.
+
 ## 0.1.0-alpha - 2026-12-26
 
 ### Added
