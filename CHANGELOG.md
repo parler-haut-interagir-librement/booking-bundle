@@ -6,6 +6,22 @@ All notable changes to `phil/booking-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.2.1-alpha - 2027-01-01
+
+### Security
+
+- Deletes the names, addresses and notes of a person's appointments when `phil/reservation-bundle`, from its 0.3.0-alpha,
+  erases them as a holder. The two bundles run in no given order: erased first, the holder would have left appointments
+  that no request finds by the identifier.
+
+### Changed
+
+- Requires `phil/reservation-bundle` 0.3, its latest security release; earlier versions are no longer accepted.
+- The development requirements accept `phil/forms-bundle` 0.6, the minor version its main branch opens, as well as
+  0.5.
+- The development requirements accept `phil/commerce-bundle` 0.9, the minor version its main branch opens, as well as
+  0.8.
+
 ## 0.2.0-alpha - 2026-12-29
 
 **When upgrading**: on MySQL and MariaDB, run the migration that the next `doctrine:migrations:diff` writes, which

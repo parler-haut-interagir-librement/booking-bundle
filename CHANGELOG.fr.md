@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=06e3bf600655e1e684cffbfbbbb8f729ccdad12fc7ffc14ed47cbdaf3f7b678a -->
+<!-- phil-dev source-sha256=85fe1717c88b012492a4aa6eecccce31827ff793543419c3f37369bb35293693 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,23 @@
 Tous les changements notables de `phil/booking-bundle` seront consignés dans ce fichier.
 
 Les mises à jour devraient suivre les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.2.1-alpha - 2027-01-01
+
+### Sécurité
+
+- Supprime les noms, les adresses et les notes des rendez-vous d'une personne quand `phil/reservation-bundle`, depuis sa
+  0.3.0-alpha, l'efface comme titulaire. Les deux bundles passent sans ordre fixé : effacé d'abord, le titulaire aurait
+  laissé des rendez-vous qu'aucune demande ne trouve par l'identifiant.
+
+### Modifié
+
+- Exige `phil/reservation-bundle` 0.3, sa dernière version de sécurité ; les versions antérieures ne sont plus
+  acceptées.
+- Les dépendances de développement acceptent `phil/forms-bundle` 0.6, la version mineure qu'ouvre sa branche
+  principale, ainsi que 0.5.
+- Les dépendances de développement acceptent `phil/commerce-bundle` 0.9, la version mineure qu'ouvre sa branche
+  principale, ainsi que 0.8.
 
 ## 0.2.0-alpha - 2026-12-29
 
